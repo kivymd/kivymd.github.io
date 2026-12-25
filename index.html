@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KivyMD Ecosystem — Material Design 3 &amp; iOS Liquid Glass for Python</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config: PyCharm Darcula Contrast Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darcula: {
+                            deep: '#18191c',
+                            bg: '#1e1f22',
+                            card: '#2b2d30',
+                            hover: '#32353a',
+                            border: '#393b40',
+                            text: '#bcbec4',
+                            muted: '#8c8f96',
+                            white: '#ffffff',
+                            blue: '#56a8f5',
+                            green: '#6aab73',
+                            orange: '#cf8e6d',
+                            purple: '#c77dbb',
+                            gold: '#f7b84b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Darcula Contrast Utilities & Syntax Highlighting -->
+    <style>
+        body {
+            background-color: #1e1f22;
+            color: #bcbec4;
+        }
+        .darcula-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(57, 59, 64, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(57, 59, 64, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .hero-glow {
+            background:
+                radial-gradient(circle at 20% 25%, rgba(86, 168, 245, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 35%, rgba(199, 125, 187, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(106, 171, 115, 0.07) 0%, transparent 40%);
+        }
+        /* PyCharm Darcula Contrast syntax tokens */
+        .tok-kw { color: #cf8e6d; font-weight: 500; }
+        .tok-str { color: #6aab73; }
+        .tok-cls { color: #bcbec4; font-weight: 600; }
+        .tok-fn { color: #56a8f5; }
+        .tok-cmt { color: #7a7e85; font-style: italic; }
+        .tok-num { color: #2aacb8; }
+        .tok-self { color: #94558d; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-darcula-blue/30 selection:text-white">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-darcula-deep/90 backdrop-blur-md border-b border-darcula-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand & Official Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <img
+                        src="https://raw.githubusercontent.com/kivymd/internal/main/logo/kivymd_logo_blue.png"
+                        alt="KivyMD Official Logo"
+                        class="w-9 h-9 rounded-lg object-contain transition-transform duration-200 group-hover:scale-105"
+                        onerror="this.src='https://placehold.co/72x72/2b2d30/56a8f5?text=MD'"
+                    >
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-lg tracking-tight text-white">KivyMD</span>
+                        <span class="hidden sm:inline-block font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-darcula-card text-darcula-blue border border-darcula-border">ecosystem</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-darcula-muted">
+                    <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+                    <a href="#ios-widgets" class="hover:text-white transition-colors">iOS Widgets</a>
+                    <a href="#videos" class="hover:text-white transition-colors">Example Videos</a>
+                    <a href="#ecosystem" class="hover:text-white transition-colors">Ecosystem</a>
+                    <a href="#quickstart" class="hover:text-white transition-colors">Quick Start</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a
+                        href="#install"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-mono font-medium text-darcula-green bg-darcula-card hover:bg-darcula-hover border border-darcula-border transition-colors"
+                    >
+                        <span>pip install kivymd</span>
+                    </a>
+                    <a
+                        href="https://github.com/kivymd/KivyMD"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold text-white bg-darcula-blue/20 hover:bg-darcula-blue/30 border border-darcula-blue/40 transition-colors"
+                    >
+                        <svg class="w-4 h-4 fill-current text-darcula-blue" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-darcula-text hover:bg-darcula-card border border-transparent hover:border-darcula-border" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darcula-deep border-t border-darcula-border">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#overview" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Overview</a>
+                <a href="#ios-widgets" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">iOS Widgets</a>
+                <a href="#videos" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Example Videos</a>
+                <a href="#ecosystem" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Ecosystem</a>
+                <a href="#quickstart" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Quick Start</a>
+                <div class="pt-3 mt-2 border-t border-darcula-border flex flex-col gap-2">
+                    <a href="https://github.com/kivymd/KivyMD" target="_blank" rel="noopener noreferrer" class="w-full text-center px-4 py-2 rounded-lg text-sm font-semibold text-white bg-darcula-blue/20 border border-darcula-blue/40">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="overview" class="relative overflow-hidden border-b border-darcula-border darcula-grid-bg hero-glow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+            <!-- Official Logo Badge -->
+            <div class="inline-flex flex-col items-center mb-8">
+                <div class="p-4 rounded-2xl bg-darcula-card/90 border border-darcula-border shadow-2xl mb-4">
+                    <img
+                        src="https://raw.githubusercontent.com/kivymd/internal/main/logo/kivymd_logo_blue.png"
+                        alt="KivyMD Official Logo"
+                        class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
+                        onerror="this.src='https://placehold.co/96x96/2b2d30/56a8f5?text=KivyMD'"
+                    >
+                </div>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darcula-card border border-darcula-border font-mono text-xs text-darcula-gold">
+                    <span class="w-2 h-2 rounded-full bg-darcula-green"></span>
+                    Native OpenGL ES · Python · Kivy Framework
+                </span>
+            </div>
+
+            <!-- Headlines -->
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4">
+                KivyMD Ecosystem
+            </h1>
+            <p class="text-xl sm:text-2xl font-semibold text-darcula-blue mb-6">
+                Material Design 3 &amp; iOS Liquid Glass for Python
+            </p>
+
+            <!-- Subtitle -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-darcula-text leading-relaxed mb-10">
+                A comprehensive collection of native, GPU-accelerated cross-platform UI components powered by Kivy and OpenGL ES. Built for
+                <span class="text-white font-medium">Android, iOS, macOS, Windows, and Linux</span>
+                — not browser/web DOM widgets.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                <a
+                    href="https://github.com/kivymd/KivyMD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-white bg-darcula-blue hover:bg-darcula-blue/90 transition-colors shadow-lg shadow-darcula-blue/15"
+                >
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                    View on GitHub
+                </a>
+                <a
+                    href="https://kivymd.readthedocs.io/en/latest/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-white bg-darcula-card hover:bg-darcula-hover border border-darcula-border transition-colors"
+                >
+                    Documentation
+                </a>
+                <a
+                    href="#videos"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-darcula-text hover:text-white bg-transparent hover:bg-darcula-card border border-darcula-border transition-colors"
+                >
+                    <svg class="w-4 h-4 text-darcula-orange" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                    Watch Demos
+                </a>
+            </div>
+
+            <!-- Copyable Install Command Block -->
+            <div id="install" class="max-w-md mx-auto">
+                <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-darcula-deep border border-darcula-border shadow-xl">
+                    <div class="flex items-center gap-2.5 font-mono text-sm sm:text-base overflow-x-auto">
+                        <span class="text-darcula-orange select-none">$</span>
+                        <code class="text-darcula-green">pip install kivymd</code>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="copyText('pip install kivymd', 'Install command copied to clipboard!')"
+                        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-darcula-card hover:bg-darcula-hover text-darcula-text hover:text-white border border-darcula-border transition-colors"
+                    >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        Copy
+                    </button>
+                </div>
+                <p class="mt-3 text-xs font-mono text-darcula-muted">
+                    Requires Python 3.8+ and Kivy 2.2+ · MIT License
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEY ECOSYSTEM HIGHLIGHTS ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-blue mb-1.5">Cross-Platform</div>
+                <div class="text-white font-semibold text-base mb-1">Android, iOS &amp; Desktop</div>
+                <p class="text-xs text-darcula-muted leading-relaxed">Single Python codebase targeting mobile and desktop via OpenGL ES.</p>
+            </div>
+            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-green mb-1.5">Design System</div>
+                <div class="text-white font-semibold text-base mb-1">Material Design 3</div>
+                <p class="text-xs text-darcula-muted leading-relaxed">Faithful Google Material 3 specs, dynamic theming, and elevation tokens.</p>
+            </div>
+            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-purple mb-1.5">Shader Effects</div>
+                <div class="text-white font-semibold text-base mb-1">iOS Liquid Glass &amp; GLSL</div>
+                <p class="text-xs text-darcula-muted leading-relaxed">Custom fragment shaders for real-time refraction and metaball blending.</p>
+            </div>
+            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-gold mb-1.5">Open Source</div>
+                <div class="text-white font-semibold text-base mb-1">MIT Licensed</div>
+                <p class="text-xs text-darcula-muted leading-relaxed">Active community, transparent roadmap, and free for commercial apps.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== iOS LIQUID GLASS WIDGETS SHOWCASE ==================== -->
+    <section id="ios-widgets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-darcula-border">
+            <div>
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-purple mb-2">Native OpenGL Preview</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">iOS Liquid Glass Widgets</h2>
+                <p class="text-darcula-muted mt-2 text-base">Static screenshots of real GPU-rendered behaviors running inside KivyMD on native hardware.</p>
+            </div>
+            <a
+                href="https://github.com/kivymd/KivyMD"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-mono font-medium text-darcula-blue hover:underline shrink-0"
+            >
+                Explore source on GitHub →
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Card 1: Liquid Glass Dropdown Behavior -->
+            <article class="group bg-darcula-card rounded-2xl border border-darcula-border overflow-hidden hover:border-darcula-blue/60 transition-all duration-300 flex flex-col">
+                <div class="bg-darcula-deep border-b border-darcula-border px-4 py-2.5 flex items-center justify-between">
+                    <span class="font-mono text-xs text-darcula-muted">dropdown-behavior-preview.png</span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-darcula-card text-darcula-orange border border-darcula-border">GLSL Shader</span>
+                </div>
+                <div class="bg-darcula-deep/60 aspect-video overflow-hidden flex items-center justify-center p-3">
+                    <img
+                        src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/kivymddoc/dropdown-behavior-preview.png"
+                        alt="Liquid Glass Dropdown Behavior preview"
+                        class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
+                        onerror="this.src='https://placehold.co/800x450/18191c/56a8f5?text=Liquid+Glass+Dropdown+Preview'"
+                    >
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Liquid Glass Dropdown Behavior</h3>
+                        <p class="text-sm text-darcula-text leading-relaxed mb-5">
+                            Real-time GLSL shader refraction and smooth morphing container for iOS-style dropdown menus.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-darcula-border flex items-center justify-between">
+                        <span class="font-mono text-xs text-darcula-green">status: stable / native</span>
+                        <a
+                            href="https://github.com/kivymd/KivyMD"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-sm font-semibold text-darcula-blue hover:text-white transition-colors"
+                        >
+                            View on GitHub →
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: Metaball Behavior -->
+            <article class="group bg-darcula-card rounded-2xl border border-darcula-border overflow-hidden hover:border-darcula-blue/60 transition-all duration-300 flex flex-col">
+                <div class="bg-darcula-deep border-b border-darcula-border px-4 py-2.5 flex items-center justify-between">
+                    <span class="font-mono text-xs text-darcula-muted">metaball-behavior-preview.png</span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-darcula-card text-darcula-purple border border-darcula-border">Fragment Shader</span>
+                </div>
+                <div class="bg-darcula-deep/60 aspect-video overflow-hidden flex items-center justify-center p-3">
+                    <img
+                        src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/kivymddoc/metaball-behavior-preview.png"
+                        alt="Metaball Behavior preview"
+                        class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.03]"
+                        onerror="this.src='https://placehold.co/800x450/18191c/c77dbb?text=Metaball+Behavior+Preview'"
+                    >
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Metaball Behavior</h3>
+                        <p class="text-sm text-darcula-text leading-relaxed mb-5">
+                            GPU-accelerated metaball blending and fluid surface transitions powered by custom fragment shaders.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-darcula-border flex items-center justify-between">
+                        <span class="font-mono text-xs text-darcula-green">status: stable / native</span>
+                        <a
+                            href="https://github.com/kivymd/KivyMD"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-sm font-semibold text-darcula-blue hover:text-white transition-colors"
+                        >
+                            View on GitHub →
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== YOUTUBE VIDEO DEMONSTRATIONS ==================== -->
+    <section id="videos" class="bg-darcula-deep/60 border-y border-darcula-border py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-14">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-orange mb-2">Native Runtime Recordings</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Video Demonstrations</h2>
+                <p class="text-darcula-muted mt-2 text-base">Watch KivyMD widgets and example apps running natively on real devices and desktops.</p>
+            </div>
+
+            <!-- Subsection 1: Example iOS Widgets -->
+            <div class="mb-16">
+                <div class="flex items-center gap-3 mb-6">
+                    <h3 class="text-2xl font-bold text-white">Example iOS Widgets</h3>
+                    <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-darcula-card text-darcula-blue border border-darcula-border">4 videos</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Video 1: WUD0amPR0JY -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/WUD0amPR0JY" title="KivyMD iOS Tabs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">KivyMD iOS Tabs</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: WUD0amPR0JY</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=WUD0amPR0JY" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 2: WPlffvXpPno -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/WPlffvXpPno" title="Testing new iOS widgets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">Testing new iOS widgets</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: WPlffvXpPno</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=WPlffvXpPno" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 3: ioPFRXRDjVY -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/ioPFRXRDjVY" title="Liquid glass dropdown and Metaball" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">Liquid glass dropdown and Metaball</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: ioPFRXRDjVY</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=ioPFRXRDjVY" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Video 4: f0-X1gkKfng -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/f0-X1gkKfng" title="iOS Liquid Glass Wheel Pickers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">iOS Liquid Glass Wheel Pickers</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: f0-X1gkKfng</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=f0-X1gkKfng" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subsection 2: Example Apps -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <h3 class="text-2xl font-bold text-white">Example Apps</h3>
+                    <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-darcula-card text-darcula-green border border-darcula-border">3 videos</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- App Video 1: kAvOYicLujI -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/kAvOYicLujI" title="IOSRulerPicker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">IOSRulerPicker</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: kAvOYicLujI</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=kAvOYicLujI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- App Video 2: 6n32w14fb5A -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/6n32w14fb5A" title="KivyMD. New 3D widgets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">KivyMD. New 3D widgets</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: 6n32w14fb5A</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=6n32w14fb5A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- App Video 3: bGyK2FjCyWU -->
+                    <div class="bg-darcula-card rounded-xl border border-darcula-border overflow-hidden hover:border-darcula-blue/50 transition-colors">
+                        <div class="aspect-video w-full bg-darcula-deep">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/bGyK2FjCyWU" title="Carousel and Tilt card" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                        <div class="p-4 flex flex-col gap-3">
+                            <div>
+                                <h4 class="font-semibold text-white text-base">Carousel and Tilt card</h4>
+                                <span class="font-mono text-xs text-darcula-muted">id: bGyK2FjCyWU</span>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=bGyK2FjCyWU" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                Watch on YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK START CODE SECTION ==================== -->
+    <section id="quickstart" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-green mb-2">Quick Start</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">Minimal Python Entry Point</h2>
+                <p class="text-darcula-text text-base leading-relaxed mb-6">
+                    KivyMD integrates seamlessly with Kivy's event loop and OpenGL ES graphics pipeline. Subclass <code class="font-mono text-darcula-blue">MDApp</code>, choose your Material 3 palette, and run natively.
+                </p>
+                <div class="space-y-3 text-sm text-darcula-muted">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-darcula-blue"></span>
+                        Clean static Python example — runs locally, not in browser
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-darcula-green"></span>
+                        Supports light &amp; dark Material Design 3 palettes out of the box
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-darcula-orange"></span>
+                        Package for Android with Buildozer or iOS with kivy-ios
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="rounded-xl overflow-hidden bg-darcula-deep border border-darcula-border shadow-2xl">
+                    <!-- IDE Tab Header -->
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-darcula-card border-b border-darcula-border">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-medium text-white bg-darcula-deep px-3 py-1 rounded border border-darcula-border border-b-darcula-blue">main.py</span>
+                            <span class="font-mono text-[11px] text-darcula-muted">Python 3.x · Darcula Contrast</span>
+                        </div>
+                        <button
+                            type="button"
+                            id="copy-main-py"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-darcula-text hover:text-white bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            Copy Code
+                        </button>
+                    </div>
+                    <!-- Highlighted Static Code -->
+                    <pre id="quickstart-code" class="p-5 font-mono text-sm leading-relaxed overflow-x-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
+<span class="tok-kw">from</span> kivymd.uix.screen <span class="tok-kw">import</span> <span class="tok-cls">MDScreen</span>
+<span class="tok-kw">from</span> kivymd.uix.button <span class="tok-kw">import</span> <span class="tok-cls">MDButton</span>, <span class="tok-cls">MDButtonText</span>
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">ExampleApp</span>(<span class="tok-cls">MDApp</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">build</span>(<span class="tok-self">self</span>):
+        <span class="tok-cmt"># Configure Material Design 3 theme</span>
+        <span class="tok-self">self</span>.theme_cls.theme_style = <span class="tok-str">"Dark"</span>
+        <span class="tok-self">self</span>.theme_cls.primary_palette = <span class="tok-str">"Blue"</span>
+
+        <span class="tok-kw">return</span> <span class="tok-cls">MDScreen</span>(
+            <span class="tok-cls">MDButton</span>(
+                <span class="tok-cls">MDButtonText</span>(text=<span class="tok-str">"Hello, KivyMD!"</span>),
+                pos_hint={<span class="tok-str">"center_x"</span>: <span class="tok-num">0.5</span>, <span class="tok-str">"center_y"</span>: <span class="tok-num">0.5</span>},
+            )
+        )
+
+
+<span class="tok-kw">if</span> __name__ == <span class="tok-str">"__main__"</span>:
+    <span class="tok-cls">ExampleApp</span>().run()</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ECOSYSTEM & RESOURCES GRID ==================== -->
+    <section id="ecosystem" class="bg-darcula-deep/60 border-t border-darcula-border py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-blue mb-2">Community &amp; Links</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Ecosystem &amp; Resources</h2>
+                <p class="text-darcula-muted mt-2 text-base">Official documentation, source code, community channels, and sponsorship links.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card: GitHub Repository -->
+                <a href="https://github.com/kivymd/KivyMD" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-blue transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-blue border border-darcula-border">Source</span>
+                        <span class="text-darcula-muted group-hover:text-darcula-blue transition-colors">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">GitHub Repository</h3>
+                    <p class="text-sm text-darcula-muted leading-relaxed">Browse the source code, open issues, submit pull requests, and track releases.</p>
+                </a>
+
+                <!-- Card: Read the Docs -->
+                <a href="https://kivymd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-green transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-green border border-darcula-border">Docs</span>
+                        <span class="text-darcula-muted group-hover:text-darcula-green transition-colors">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Read the Docs</h3>
+                    <p class="text-sm text-darcula-muted leading-relaxed">Official API reference, migration guides, theming docs, and widget galleries.</p>
+                </a>
+
+                <!-- Card: Open Collective -->
+                <a href="https://opencollective.com/kivymd" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-gold transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-gold border border-darcula-border">Sponsor</span>
+                        <span class="text-darcula-muted group-hover:text-darcula-gold transition-colors">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Open Collective</h3>
+                    <p class="text-sm text-darcula-muted leading-relaxed">Support ongoing development, shader R&amp;D, and maintenance of KivyMD.</p>
+                </a>
+
+                <!-- Card: Discord Community -->
+                <a href="https://discord.gg/wu3qBST" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-purple transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-purple border border-darcula-border">Chat</span>
+                        <span class="text-darcula-muted group-hover:text-darcula-purple transition-colors">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Discord Community</h3>
+                    <p class="text-sm text-darcula-muted leading-relaxed">Connect with KivyMD maintainers and Python developers building cross-platform apps.</p>
+                </a>
+
+                <!-- Card: X (Twitter) -->
+                <a href="https://twitter.com/KivyMD" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-blue transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-blue border border-darcula-border">Updates</span>
+                        <span class="text-darcula-muted group-hover:text-darcula-blue transition-colors">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">X (Twitter)</h3>
+                    <p class="text-sm text-darcula-muted leading-relaxed">Follow development previews, new widget announcements, and release highlights.</p>
+                </a>
+
+                <!-- Card: YouTube Channel -->
+                <a href="https://www.youtube.com/c/KivyMD" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-orange transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-orange border border-darcula-border">Video</span>
+                        <span class="text-darcula-muted group-hover:text-darcula-orange transition-colors">↗</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">YouTube Channel</h3>
+                    <p class="text-sm text-darcula-muted leading-relaxed">Watch native demos of iOS Liquid Glass, 3D widgets, animations, and tutorials.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-darcula-deep border-t border-darcula-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <img
+                        src="https://raw.githubusercontent.com/kivymd/internal/main/logo/kivymd_logo_blue.png"
+                        alt="KivyMD Logo"
+                        class="w-7 h-7 object-contain rounded"
+                        onerror="this.src='https://placehold.co/56x56/2b2d30/56a8f5?text=MD'"
+                    >
+                    <span class="font-bold text-white">KivyMD</span>
+                    <span class="text-darcula-border">|</span>
+                    <span class="text-xs font-mono text-darcula-muted">MIT License</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-darcula-muted">
+                    <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+                    <a href="#ios-widgets" class="hover:text-white transition-colors">iOS Widgets</a>
+                    <a href="#videos" class="hover:text-white transition-colors">Videos</a>
+                    <a href="https://github.com/kivymd/KivyMD" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                    <a href="https://kivymd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Docs</a>
+                </div>
+
+                <p class="text-xs font-mono text-darcula-muted">
+                    © 2026 KivyMD · Built for Native Python &amp; OpenGL ES
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-darcula-card text-white text-sm font-mono border border-darcula-green/50 shadow-2xl">
+        <svg class="w-4 h-4 text-darcula-green shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- ==================== MINIMAL UTILITY JS ==================== -->
+    <script>
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        function copyText(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Copy failed');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        document.getElementById('copy-main-py').addEventListener('click', () => {
+            const code = document.getElementById('quickstart-code').innerText;
+            copyText(code, 'main.py copied to clipboard!');
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
+</body>
+</html>
