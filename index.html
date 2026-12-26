@@ -579,9 +579,10 @@
         </div>
     </section>
 
-<!-- ==================== QUICK START CODE SECTION ==================== -->
+    <!-- ==================== QUICK START CODE SECTION ==================== -->
     <section id="quickstart" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            <!-- Left column: Description & Preview Image (задаёт высоту) -->
             <div class="lg:col-span-5">
                 <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-green mb-2">Quick Start</div>
                 <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">Minimal Python Entry Point</h2>
@@ -614,10 +615,11 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-7">
-                <div class="rounded-xl overflow-hidden bg-darcula-deep border border-darcula-border shadow-2xl">
-                    <!-- IDE Tab Header -->
-                    <div class="flex items-center justify-between px-4 py-2.5 bg-darcula-card border-b border-darcula-border">
+            <!-- Right column: IDE Code Block (тянется ровно по высоте левой колонки) -->
+            <div class="lg:col-span-7 relative min-h-[360px]">
+                <div class="lg:absolute lg:inset-0 flex flex-col rounded-xl overflow-hidden bg-darcula-deep border border-darcula-border shadow-2xl">
+                    <!-- IDE Tab Header (фиксирован сверху) -->
+                    <div class="shrink-0 flex items-center justify-between px-4 py-2.5 bg-darcula-card border-b border-darcula-border">
                         <div class="flex items-center gap-2">
                             <span class="font-mono text-xs font-medium text-white bg-darcula-deep px-3 py-1 rounded border border-darcula-border border-b-darcula-blue">main.py</span>
                             <span class="font-mono text-[11px] text-darcula-muted">Python 3.x · Darcula Contrast</span>
@@ -632,7 +634,7 @@
                         </button>
                     </div>
                     <!-- Highlighted Static Code -->
-                    <pre id="quickstart-code" class="p-5 font-mono text-sm leading-relaxed overflow-x-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
+                    <pre id="quickstart-code" class="flex-1 min-h-0 p-5 font-mono text-sm leading-relaxed overflow-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
 <span class="tok-kw">from</span> kivymd.uix.screen <span class="tok-kw">import</span> <span class="tok-cls">MDScreen</span>
 <span class="tok-kw">from</span> kivymd.uix.button <span class="tok-kw">import</span> <span class="tok-cls">MDButton</span>, <span class="tok-cls">MDButtonText</span>
 
@@ -659,8 +661,8 @@
 
     <!-- ==================== DECLARATIVE STYLE EXAMPLE SECTION ==================== -->
     <section id="declarative-example" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-darcula-border">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <!-- Left column: Description & Preview Image -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            <!-- Left column: Description & Preview Image (задаёт высоту) -->
             <div class="lg:col-span-5">
                 <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-purple mb-2">Declarative UI</div>
                 <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">iOS Horizontal Tab Bar</h2>
@@ -694,11 +696,11 @@
                 </div>
             </div>
 
-            <!-- Right column: Tabbed IDE Code Block -->
-            <div class="lg:col-span-7">
-                <div class="rounded-xl overflow-hidden bg-darcula-deep border border-darcula-border shadow-2xl">
-                    <!-- IDE Tab Header -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-darcula-card border-b border-darcula-border">
+            <!-- Right column: Tabbed IDE Code Block (тянется ровно по высоте левой колонки) -->
+            <div class="lg:col-span-7 relative min-h-[420px]">
+                <div class="lg:absolute lg:inset-0 flex flex-col rounded-xl overflow-hidden bg-darcula-deep border border-darcula-border shadow-2xl">
+                    <!-- IDE Tab Header (фиксирован сверху) -->
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-darcula-card border-b border-darcula-border">
                         <div class="flex items-center gap-1.5">
                             <button
                                 type="button"
@@ -726,7 +728,7 @@
                     </div>
 
                     <!-- Declarative Tab Content -->
-                    <pre id="tab-declarative" class="tab-code-panel p-5 font-mono text-sm leading-relaxed overflow-x-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
+                    <pre id="tab-declarative" class="tab-code-panel flex-1 min-h-0 p-5 font-mono text-sm leading-relaxed overflow-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
 <span class="tok-kw">from</span> kivymd.uix.button <span class="tok-kw">import</span> <span class="tok-cls">IOSIconButton</span>
 <span class="tok-kw">from</span> kivymd.uix.fitimage <span class="tok-kw">import</span> <span class="tok-cls">FitImage</span>
 <span class="tok-kw">from</span> kivymd.uix.screen <span class="tok-kw">import</span> <span class="tok-cls">MDScreen</span>
@@ -800,7 +802,7 @@
     <span class="tok-cls">MainApp</span>().run()</code></pre>
 
                     <!-- Imperative Tab Content (hidden by default) -->
-                    <pre id="tab-imperative" class="tab-code-panel hidden p-5 font-mono text-sm leading-relaxed overflow-x-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
+                    <pre id="tab-imperative" class="tab-code-panel hidden flex-1 min-h-0 p-5 font-mono text-sm leading-relaxed overflow-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
 <span class="tok-kw">from</span> kivymd.uix.button <span class="tok-kw">import</span> <span class="tok-cls">IOSIconButton</span>
 <span class="tok-kw">from</span> kivymd.uix.fitimage <span class="tok-kw">import</span> <span class="tok-cls">FitImage</span>
 <span class="tok-kw">from</span> kivymd.uix.screen <span class="tok-kw">import</span> <span class="tok-cls">MDScreen</span>
