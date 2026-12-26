@@ -68,6 +68,72 @@
         .tok-cmt { color: #7a7e85; font-style: italic; }
         .tok-num { color: #2aacb8; }
         .tok-self { color: #94558d; }
+
+        @keyframes fadeInUpCard {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight-card {
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUpCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            transition:
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .highlight-card:nth-child(1) { animation-delay: 0.05s; }
+        .highlight-card:nth-child(2) { animation-delay: 0.14s; }
+        .highlight-card:nth-child(3) { animation-delay: 0.23s; }
+        .highlight-card:nth-child(4) { animation-delay: 0.32s; }
+        .highlight-card:nth-child(5) { animation-delay: 0.41s; }
+        .highlight-card:nth-child(6) { animation-delay: 0.50s; }
+
+        /* Верхний градиентный блик при наведении */
+        .highlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                260px circle at 50% 0%,
+                var(--card-glow, rgba(104, 151, 187, 0.18)),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--card-accent, #6897bb);
+            box-shadow:
+                0 14px 30px -10px rgba(0, 0, 0, 0.55),
+                0 0 0 1px var(--card-glow, rgba(104, 151, 187, 0.15));
+        }
+
+        .highlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Уважение системной настройки reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .highlight-card {
+                animation: none;
+                transition: none;
+            }
+            .highlight-card:hover {
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-darcula-blue/30 selection:text-white">
@@ -140,35 +206,44 @@
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="overview" class="relative overflow-hidden border-b border-darcula-border darcula-grid-bg hero-glow">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
-            <!-- Official Banner Badge -->
+    <!-- ==================== HERO SECTION (BANNER) ==================== -->
+    <section id="overview" class="relative overflow-hidden border-b border-darcula-border">
+        <!-- Banner background -->
+        <div class="absolute inset-0">
+            <img
+                src="https://raw.githubusercontent.com/HeaTTheatR/KivyMD-data/d52cd17c71fd57f8b099f3e377a871d4a7e23d53/gallery/kivymddoc/youtube-banner.png"
+                alt="KivyMD banner — Material Design 3 & iOS Liquid Glass"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'"
+            >
+            <!-- Dark overlay for readability -->
+            <div class="absolute inset-0 bg-darcula-deep/75"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-darcula-deep/60 via-darcula-deep/70 to-darcula-deep"></div>
+            <!-- Subtle grid + glow on top of banner -->
+            <div class="absolute inset-0 darcula-grid-bg opacity-40"></div>
+            <div class="absolute inset-0 hero-glow"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 text-center">
+            <!-- Badge -->
             <div class="inline-flex flex-col items-center mb-8">
-                <div class="p-2 sm:p-3 rounded-2xl bg-darcula-card/90 border border-darcula-border shadow-2xl mb-4 max-w-full">
-                    <img
-                        src="https://raw.githubusercontent.com/HeaTTheatR/KivyMD-data/d52cd17c71fd57f8b099f3e377a871d4a7e23d53/gallery/kivymddoc/youtube-banner.png"
-                        alt="KivyMD YouTube Banner — Material Design 3 & iOS Liquid Glass"
-                        class="w-full max-w-md sm:max-w-xl h-auto object-contain rounded-xl"
-                        onerror="this.src='https://placehold.co/1200x400/2b2d30/56a8f5?text=KivyMD+Banner'"
-                    >
-                </div>
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darcula-card border border-darcula-border font-mono text-xs text-darcula-gold">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darcula-card/80 backdrop-blur border border-darcula-border font-mono text-xs text-darcula-gold">
                     <span class="w-2 h-2 rounded-full bg-darcula-green"></span>
                     Material Design 3 · iOS Liquid Glass · Python
                 </span>
             </div>
 
             <!-- Headlines -->
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4">
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4 drop-shadow-lg">
                 KivyMD Ecosystem
             </h1>
-            <p class="text-xl sm:text-2xl font-semibold text-darcula-blue mb-6">
+            <p class="text-xl sm:text-2xl font-semibold text-darcula-blue mb-6 drop-shadow">
                 Material Design 3 · iOS Liquid Glass · Python · Android · iOS · Desktop
             </p>
 
             <!-- Subtitle -->
-            <p class="max-w-2xl mx-auto text-base sm:text-lg text-darcula-text leading-relaxed mb-10">
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-darcula-text leading-relaxed mb-10 drop-shadow">
                 A comprehensive collection of native, GPU-accelerated cross-platform UI components.
                 <span class="text-white font-medium">Android, iOS, macOS, Windows, and Linux</span>
                 — not browser/web DOM widgets.
@@ -180,7 +255,7 @@
                     href="https://github.com/kivymd/KivyMD"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-white bg-darcula-blue hover:bg-darcula-blue/90 transition-colors shadow-lg shadow-darcula-blue/15"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-white bg-darcula-blue hover:bg-darcula-blue/90 transition-colors shadow-lg shadow-darcula-blue/25"
                 >
                     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
                     View on GitHub
@@ -189,13 +264,13 @@
                     href="https://kivymd.readthedocs.io/en/latest/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-white bg-darcula-card hover:bg-darcula-hover border border-darcula-border transition-colors"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-white bg-darcula-card/90 backdrop-blur hover:bg-darcula-hover border border-darcula-border transition-colors"
                 >
                     Documentation
                 </a>
                 <a
                     href="#videos"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-darcula-text hover:text-white bg-transparent hover:bg-darcula-card border border-darcula-border transition-colors"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-semibold text-darcula-text hover:text-white bg-transparent hover:bg-darcula-card/80 backdrop-blur border border-darcula-border transition-colors"
                 >
                     <svg class="w-4 h-4 text-darcula-orange" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
                     Watch Demos
@@ -204,7 +279,7 @@
 
             <!-- Copyable Install Command Block -->
             <div id="install" class="max-w-md mx-auto">
-                <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-darcula-deep border border-darcula-border shadow-xl">
+                <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-darcula-deep/90 backdrop-blur border border-darcula-border shadow-xl">
                     <div class="flex items-center gap-2.5 font-mono text-sm sm:text-base overflow-x-auto">
                         <span class="text-darcula-orange select-none">$</span>
                         <code class="text-darcula-green">pip install kivymd</code>
@@ -228,24 +303,43 @@
     <!-- ==================== KEY ECOSYSTEM HIGHLIGHTS ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
-                <div class="font-mono text-xs uppercase tracking-wider text-darcula-blue mb-1.5">Cross-Platform</div>
-                <div class="text-white font-semibold text-base mb-1">Android, iOS &amp; Desktop</div>
+            <div class="highlight-card group bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg cursor-default"
+                 style="--card-accent: rgba(104, 151, 187, 0.65); --card-glow: rgba(104, 151, 187, 0.16);">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-blue mb-1.5 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-darcula-blue transition-transform duration-300 group-hover:scale-150"></span>
+                    Cross-Platform
+                </div>
+                <div class="text-white font-semibold text-base mb-1 transition-colors duration-300 group-hover:text-darcula-blue">Android, iOS &amp; Desktop</div>
                 <p class="text-xs text-darcula-muted leading-relaxed">Single Python codebase targeting mobile and desktop via OpenGL ES.</p>
             </div>
-            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
-                <div class="font-mono text-xs uppercase tracking-wider text-darcula-green mb-1.5">Design System</div>
-                <div class="text-white font-semibold text-base mb-1">Material Design 3</div>
+
+            <div class="highlight-card group bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg cursor-default"
+                 style="--card-accent: rgba(106, 135, 89, 0.75); --card-glow: rgba(106, 135, 89, 0.18);">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-green mb-1.5 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-darcula-green transition-transform duration-300 group-hover:scale-150"></span>
+                    Design System
+                </div>
+                <div class="text-white font-semibold text-base mb-1 transition-colors duration-300 group-hover:text-darcula-green">Material Design 3</div>
                 <p class="text-xs text-darcula-muted leading-relaxed">Faithful Google Material 3 specs, dynamic theming, and elevation tokens.</p>
             </div>
-            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
-                <div class="font-mono text-xs uppercase tracking-wider text-darcula-purple mb-1.5">Shader Effects</div>
-                <div class="text-white font-semibold text-base mb-1">iOS Liquid Glass &amp; GLSL</div>
+
+            <div class="highlight-card group bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg cursor-default"
+                 style="--card-accent: rgba(152, 118, 170, 0.75); --card-glow: rgba(152, 118, 170, 0.18);">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-purple mb-1.5 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-darcula-purple transition-transform duration-300 group-hover:scale-150"></span>
+                    Shader Effects
+                </div>
+                <div class="text-white font-semibold text-base mb-1 transition-colors duration-300 group-hover:text-darcula-purple">iOS Liquid Glass &amp; GLSL</div>
                 <p class="text-xs text-darcula-muted leading-relaxed">Custom fragment shaders for real-time refraction and metaball blending.</p>
             </div>
-            <div class="bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg">
-                <div class="font-mono text-xs uppercase tracking-wider text-darcula-gold mb-1.5">Open Source</div>
-                <div class="text-white font-semibold text-base mb-1">MIT Licensed</div>
+
+            <div class="highlight-card group bg-darcula-card border border-darcula-border rounded-xl p-5 shadow-lg cursor-default"
+                 style="--card-accent: rgba(204, 120, 50, 0.75); --card-glow: rgba(204, 120, 50, 0.18);">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-gold mb-1.5 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-darcula-gold transition-transform duration-300 group-hover:scale-150"></span>
+                    Open Source
+                </div>
+                <div class="text-white font-semibold text-base mb-1 transition-colors duration-300 group-hover:text-darcula-gold">MIT Licensed</div>
                 <p class="text-xs text-darcula-muted leading-relaxed">Active community, transparent roadmap, and free for commercial apps.</p>
             </div>
         </div>
@@ -485,16 +579,16 @@
         </div>
     </section>
 
-    <!-- ==================== QUICK START CODE SECTION ==================== -->
+<!-- ==================== QUICK START CODE SECTION ==================== -->
     <section id="quickstart" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-5">
                 <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-green mb-2">Quick Start</div>
                 <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">Minimal Python Entry Point</h2>
                 <p class="text-darcula-text text-base leading-relaxed mb-6">
-                    KivyMD integrates seamlessly with Kivy's event loop and OpenGL ES graphics pipeline. Subclass <code class="font-mono text-darcula-blue">MDApp</code>, choose your Material 3 palette, and run natively.
+                    Subclass <code class="font-mono text-darcula-blue">MDApp</code>, choose your Material 3 palette, and run natively.
                 </p>
-                <div class="space-y-3 text-sm text-darcula-muted">
+                <div class="space-y-3 text-sm text-darcula-muted mb-8">
                     <div class="flex items-center gap-2.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-darcula-blue"></span>
                         Clean static Python example — runs locally, not in browser
@@ -507,6 +601,16 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-darcula-orange"></span>
                         Package for Android with Buildozer or iOS with kivy-ios
                     </div>
+                </div>
+
+                <!-- Live Result Screenshot -->
+                <div class="rounded-xl overflow-hidden bg-darcula-card border border-darcula-border shadow-xl p-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-darcula-muted mb-2 px-1">Preview</div>
+                    <img
+                        src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/example-github-io-site.png"
+                        alt="Minimal KivyMD app example preview"
+                        class="w-full h-auto rounded-lg border border-darcula-border"
+                    />
                 </div>
             </div>
 
@@ -535,20 +639,242 @@
 
 <span class="tok-kw">class</span> <span class="tok-cls">ExampleApp</span>(<span class="tok-cls">MDApp</span>):
     <span class="tok-kw">def</span> <span class="tok-fn">build</span>(<span class="tok-self">self</span>):
-        <span class="tok-cmt"># Configure Material Design 3 theme</span>
         <span class="tok-self">self</span>.theme_cls.theme_style = <span class="tok-str">"Dark"</span>
-        <span class="tok-self">self</span>.theme_cls.primary_palette = <span class="tok-str">"Blue"</span>
 
         <span class="tok-kw">return</span> <span class="tok-cls">MDScreen</span>(
             <span class="tok-cls">MDButton</span>(
                 <span class="tok-cls">MDButtonText</span>(text=<span class="tok-str">"Hello, KivyMD!"</span>),
                 pos_hint={<span class="tok-str">"center_x"</span>: <span class="tok-num">0.5</span>, <span class="tok-str">"center_y"</span>: <span class="tok-num">0.5</span>},
-            )
+            ),
+            md_bg_color=<span class="tok-self">self</span>.theme_cls.backgroundColor,
         )
 
 
 <span class="tok-kw">if</span> __name__ == <span class="tok-str">"__main__"</span>:
     <span class="tok-cls">ExampleApp</span>().run()</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DECLARATIVE STYLE EXAMPLE SECTION ==================== -->
+    <section id="declarative-example" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-darcula-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left column: Description & Preview Image -->
+            <div class="lg:col-span-5">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-purple mb-2">Declarative UI</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">iOS Horizontal Tab Bar</h2>
+                <p class="text-darcula-text text-base leading-relaxed mb-6">
+                    Build complex glassmorphic interfaces with minimal boilerplate using KivyMD's declarative <code class="font-mono text-darcula-blue">self.widgets</code> API — or stick to the classic imperative style.
+                </p>
+
+                <div class="space-y-3 text-sm text-darcula-muted mb-8">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-darcula-purple"></span>
+                        Real-time background blur with <code class="font-mono text-darcula-text">target_background</code>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-darcula-blue"></span>
+                        Declarative tree composition via <code class="font-mono text-darcula-text">self.widgets = [...]</code>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-darcula-green"></span>
+                        Switch between Declarative and Imperative Python instantly
+                    </div>
+                </div>
+
+                <!-- Live Result Screenshot -->
+                <div class="rounded-xl overflow-hidden bg-darcula-card border border-darcula-border shadow-xl p-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-darcula-muted mb-2 px-1">Preview</div>
+                    <img
+                        src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/kivymddoc/ios-components-tab-example-horizontal.png"
+                        alt="iOS Horizontal Tab Bar example preview"
+                        class="w-full h-auto rounded-lg border border-darcula-border"
+                    />
+                </div>
+            </div>
+
+            <!-- Right column: Tabbed IDE Code Block -->
+            <div class="lg:col-span-7">
+                <div class="rounded-xl overflow-hidden bg-darcula-deep border border-darcula-border shadow-2xl">
+                    <!-- IDE Tab Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-darcula-card border-b border-darcula-border">
+                        <div class="flex items-center gap-1.5">
+                            <button
+                                type="button"
+                                data-tab-target="tab-declarative"
+                                class="tab-switch-btn font-mono text-xs font-medium text-white bg-darcula-deep px-3 py-1 rounded border border-darcula-border border-b-darcula-purple transition-colors"
+                            >
+                                Declarative Style
+                            </button>
+                            <button
+                                type="button"
+                                data-tab-target="tab-imperative"
+                                class="tab-switch-btn font-mono text-xs font-medium text-darcula-muted hover:text-white bg-transparent px-3 py-1 rounded border border-transparent transition-colors"
+                            >
+                                Imperative Style
+                            </button>
+                        </div>
+                        <button
+                            type="button"
+                            id="copy-tabbar-py"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono text-darcula-text hover:text-white bg-darcula-deep hover:bg-darcula-hover border border-darcula-border transition-colors"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            Copy Code
+                        </button>
+                    </div>
+
+                    <!-- Declarative Tab Content -->
+                    <pre id="tab-declarative" class="tab-code-panel p-5 font-mono text-sm leading-relaxed overflow-x-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
+<span class="tok-kw">from</span> kivymd.uix.button <span class="tok-kw">import</span> <span class="tok-cls">IOSIconButton</span>
+<span class="tok-kw">from</span> kivymd.uix.fitimage <span class="tok-kw">import</span> <span class="tok-cls">FitImage</span>
+<span class="tok-kw">from</span> kivymd.uix.screen <span class="tok-kw">import</span> <span class="tok-cls">MDScreen</span>
+<span class="tok-kw">from</span> kivymd.uix.tab <span class="tok-kw">import</span> (
+    <span class="tok-cls">IOSTabBarButton</span>,
+    <span class="tok-cls">IOSTabBarItem</span>,
+    <span class="tok-cls">IOSTabBarItemIcon</span>,
+    <span class="tok-cls">IOSTabBarItemText</span>,
+    <span class="tok-cls">IOSTabBarLayout</span>,
+    <span class="tok-cls">IOSTabBarHorizontal</span>,
+)
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">TabBarHorizontal</span>(<span class="tok-cls">IOSTabBarHorizontal</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-self">self</span>, **kwargs):
+        <span class="tok-fn">super</span>().<span class="tok-fn">__init__</span>(**kwargs)
+
+        items_data = [
+            (<span class="tok-str">"home"</span>, <span class="tok-str">"Home"</span>),
+            (<span class="tok-str">"compass"</span>, <span class="tok-str">"View"</span>),
+            (<span class="tok-str">"bell"</span>, <span class="tok-str">"Message"</span>),
+            (<span class="tok-str">"account"</span>, <span class="tok-str">"Account"</span>),
+        ]
+
+        <span class="tok-self">self</span>.widgets = [
+            <span class="tok-cls">IOSTabBarItem</span>(
+                <span class="tok-cls">IOSTabBarItemIcon</span>(icon=icon),
+                <span class="tok-cls">IOSTabBarItemText</span>(text=text),
+                inactive_color=<span class="tok-self">self</span>.theme_cls.primaryColor,
+                active_color=<span class="tok-str">"#CD853F"</span>,
+            )
+            <span class="tok-kw">for</span> icon, text <span class="tok-kw">in</span> items_data
+        ]
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">HomeScreen</span>(<span class="tok-cls">MDScreen</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-self">self</span>, **kwargs):
+        <span class="tok-fn">super</span>().<span class="tok-fn">__init__</span>(**kwargs)
+        image = <span class="tok-cls">FitImage</span>(source=<span class="tok-str">"bg.png"</span>, opacity=<span class="tok-num">0.3</span>)
+
+        <span class="tok-self">self</span>.tab_bar = <span class="tok-cls">TabBarHorizontal</span>(
+            target_background=image,
+            blur_amount=<span class="tok-num">20</span>,
+        )
+        search_btn = <span class="tok-cls">IOSTabBarButton</span>(
+            <span class="tok-cls">IOSIconButton</span>(icon=<span class="tok-str">"magnify"</span>),
+            size=(<span class="tok-self">self</span>.tab_bar.height, <span class="tok-self">self</span>.tab_bar.height),
+            border_radius=[<span class="tok-self">self</span>.tab_bar.height / <span class="tok-num">2</span>] * <span class="tok-num">4</span>,
+            on_release=<span class="tok-kw">lambda</span> btn: <span class="tok-fn">print</span>(<span class="tok-str">"Search pressed!"</span>),
+        )
+
+        <span class="tok-self">self</span>.widgets = [
+            image,
+            <span class="tok-cls">IOSTabBarLayout</span>(
+                <span class="tok-self">self</span>.tab_bar,
+                search_btn,
+                orientation=<span class="tok-str">"horizontal"</span>,
+                pos_hint={<span class="tok-str">"center_x"</span>: <span class="tok-num">0.5</span>, <span class="tok-str">"center_y"</span>: <span class="tok-num">0.5</span>},
+            ),
+        ]
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">MainApp</span>(<span class="tok-cls">MDApp</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">build</span>(<span class="tok-self">self</span>):
+        <span class="tok-self">self</span>.theme_cls.theme_style = <span class="tok-str">"Dark"</span>
+        <span class="tok-self">self</span>.theme_cls.primary_palette = <span class="tok-str">"Olive"</span>
+        <span class="tok-kw">return</span> <span class="tok-cls">HomeScreen</span>()
+
+
+<span class="tok-kw">if</span> __name__ == <span class="tok-str">"__main__"</span>:
+    <span class="tok-cls">MainApp</span>().run()</code></pre>
+
+                    <!-- Imperative Tab Content (hidden by default) -->
+                    <pre id="tab-imperative" class="tab-code-panel hidden p-5 font-mono text-sm leading-relaxed overflow-x-auto text-darcula-text"><code><span class="tok-kw">from</span> kivymd.app <span class="tok-kw">import</span> <span class="tok-cls">MDApp</span>
+<span class="tok-kw">from</span> kivymd.uix.button <span class="tok-kw">import</span> <span class="tok-cls">IOSIconButton</span>
+<span class="tok-kw">from</span> kivymd.uix.fitimage <span class="tok-kw">import</span> <span class="tok-cls">FitImage</span>
+<span class="tok-kw">from</span> kivymd.uix.screen <span class="tok-kw">import</span> <span class="tok-cls">MDScreen</span>
+<span class="tok-kw">from</span> kivymd.uix.tab <span class="tok-kw">import</span> (
+    <span class="tok-cls">IOSTabBarButton</span>,
+    <span class="tok-cls">IOSTabBarHorizontal</span>,
+    <span class="tok-cls">IOSTabBarItem</span>,
+    <span class="tok-cls">IOSTabBarItemIcon</span>,
+    <span class="tok-cls">IOSTabBarItemText</span>,
+    <span class="tok-cls">IOSTabBarLayout</span>,
+)
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">TabBarHorizontal</span>(<span class="tok-cls">IOSTabBarHorizontal</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-self">self</span>, **kwargs):
+        <span class="tok-fn">super</span>().<span class="tok-fn">__init__</span>(**kwargs)
+
+        items_data = [
+            (<span class="tok-str">"home"</span>, <span class="tok-str">"Home"</span>),
+            (<span class="tok-str">"compass"</span>, <span class="tok-str">"View"</span>),
+            (<span class="tok-str">"bell"</span>, <span class="tok-str">"Message"</span>),
+            (<span class="tok-str">"account"</span>, <span class="tok-str">"Account"</span>),
+        ]
+
+        <span class="tok-kw">for</span> icon, text <span class="tok-kw">in</span> items_data:
+            item = <span class="tok-cls">IOSTabBarItem</span>(
+                <span class="tok-cls">IOSTabBarItemIcon</span>(icon=icon),
+                <span class="tok-cls">IOSTabBarItemText</span>(text=text),
+                inactive_color=<span class="tok-self">self</span>.theme_cls.primaryColor,
+                active_color=<span class="tok-str">"#CD853F"</span>,
+            )
+            <span class="tok-self">self</span>.add_widget(item)
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">HomeScreen</span>(<span class="tok-cls">MDScreen</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-self">self</span>, **kwargs):
+        <span class="tok-fn">super</span>().<span class="tok-fn">__init__</span>(**kwargs)
+
+        image = <span class="tok-cls">FitImage</span>(source=<span class="tok-str">"bg.png"</span>, opacity=<span class="tok-num">0.3</span>)
+        <span class="tok-self">self</span>.add_widget(image)
+
+        <span class="tok-self">self</span>.tab_bar = <span class="tok-cls">TabBarHorizontal</span>(
+            target_background=image,
+            blur_amount=<span class="tok-num">20</span>,
+        )
+
+        search_btn = <span class="tok-cls">IOSTabBarButton</span>(
+            <span class="tok-cls">IOSIconButton</span>(icon=<span class="tok-str">"magnify"</span>),
+            size=(<span class="tok-self">self</span>.tab_bar.height, <span class="tok-self">self</span>.tab_bar.height),
+            border_radius=[<span class="tok-self">self</span>.tab_bar.height / <span class="tok-num">2</span>] * <span class="tok-num">4</span>,
+            target_background=image,
+            on_release=<span class="tok-kw">lambda</span> btn: <span class="tok-fn">print</span>(<span class="tok-str">"Search pressed!"</span>),
+        )
+
+        <span class="tok-self">self</span>.tab_layout = <span class="tok-cls">IOSTabBarLayout</span>(
+            orientation=<span class="tok-str">"horizontal"</span>,
+            pos_hint={<span class="tok-str">"center_x"</span>: <span class="tok-num">0.5</span>, <span class="tok-str">"center_y"</span>: <span class="tok-num">0.5</span>},
+            size_hint=(<span class="tok-kw">None</span>, <span class="tok-kw">None</span>),
+        )
+
+        <span class="tok-self">self</span>.tab_layout.add_widget(<span class="tok-self">self</span>.tab_bar)
+        <span class="tok-self">self</span>.tab_layout.add_widget(search_btn)
+        <span class="tok-self">self</span>.add_widget(<span class="tok-self">self</span>.tab_layout)
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">MainApp</span>(<span class="tok-cls">MDApp</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">build</span>(<span class="tok-self">self</span>):
+        <span class="tok-self">self</span>.theme_cls.theme_style = <span class="tok-str">"Dark"</span>
+        <span class="tok-self">self</span>.theme_cls.primary_palette = <span class="tok-str">"Olive"</span>
+        <span class="tok-kw">return</span> <span class="tok-cls">HomeScreen</span>()
+
+
+<span class="tok-kw">if</span> __name__ == <span class="tok-str">"__main__"</span>:
+    <span class="tok-cls">MainApp</span>().run()</code></pre>
                 </div>
             </div>
         </div>
@@ -565,63 +891,197 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Card: GitHub Repository -->
-                <a href="https://github.com/kivymd/KivyMD" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-blue transition-all">
+                <a href="https://github.com/kivymd/KivyMD" target="_blank" rel="noopener noreferrer"
+                   class="highlight-card group block bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                   style="--card-accent: rgba(104, 151, 187, 0.65); --card-glow: rgba(104, 151, 187, 0.16);">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-blue border border-darcula-border">Source</span>
-                        <span class="text-darcula-muted group-hover:text-darcula-blue transition-colors">↗</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-blue border border-darcula-border flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-darcula-blue transition-transform duration-300 group-hover:scale-150"></span>
+                            Source
+                        </span>
+                        <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">GitHub Repository</h3>
+                    <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-300 group-hover:text-darcula-blue">GitHub Repository</h3>
                     <p class="text-sm text-darcula-muted leading-relaxed">Browse the source code, open issues, submit pull requests, and track releases.</p>
                 </a>
 
                 <!-- Card: Read the Docs -->
-                <a href="https://kivymd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-green transition-all">
+                <a href="https://kivymd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer"
+                   class="highlight-card group block bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                   style="--card-accent: rgba(106, 135, 89, 0.75); --card-glow: rgba(106, 135, 89, 0.18);">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-green border border-darcula-border">Docs</span>
-                        <span class="text-darcula-muted group-hover:text-darcula-green transition-colors">↗</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-green border border-darcula-border flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-darcula-green transition-transform duration-300 group-hover:scale-150"></span>
+                            Docs
+                        </span>
+                        <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-green group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Read the Docs</h3>
+                    <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-300 group-hover:text-darcula-green">Read the Docs</h3>
                     <p class="text-sm text-darcula-muted leading-relaxed">Official API reference, migration guides, theming docs, and widget galleries.</p>
                 </a>
 
                 <!-- Card: Open Collective -->
-                <a href="https://opencollective.com/kivymd" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-gold transition-all">
+                <a href="https://opencollective.com/kivymd" target="_blank" rel="noopener noreferrer"
+                   class="highlight-card group block bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                   style="--card-accent: rgba(204, 120, 50, 0.75); --card-glow: rgba(204, 120, 50, 0.18);">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-gold border border-darcula-border">Sponsor</span>
-                        <span class="text-darcula-muted group-hover:text-darcula-gold transition-colors">↗</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-gold border border-darcula-border flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-darcula-gold transition-transform duration-300 group-hover:scale-150"></span>
+                            Sponsor
+                        </span>
+                        <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Open Collective</h3>
+                    <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-300 group-hover:text-darcula-gold">Open Collective</h3>
                     <p class="text-sm text-darcula-muted leading-relaxed">Support ongoing development, shader R&amp;D, and maintenance of KivyMD.</p>
                 </a>
 
                 <!-- Card: Discord Community -->
-                <a href="https://discord.gg/wu3qBST" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-purple transition-all">
+                <a href="https://discord.gg/wu3qBST" target="_blank" rel="noopener noreferrer"
+                   class="highlight-card group block bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                   style="--card-accent: rgba(152, 118, 170, 0.75); --card-glow: rgba(152, 118, 170, 0.18);">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-purple border border-darcula-border">Chat</span>
-                        <span class="text-darcula-muted group-hover:text-darcula-purple transition-colors">↗</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-purple border border-darcula-border flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-darcula-purple transition-transform duration-300 group-hover:scale-150"></span>
+                            Chat
+                        </span>
+                        <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-purple group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Discord Community</h3>
+                    <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-300 group-hover:text-darcula-purple">Discord Community</h3>
                     <p class="text-sm text-darcula-muted leading-relaxed">Connect with KivyMD maintainers and Python developers building cross-platform apps.</p>
                 </a>
 
                 <!-- Card: X (Twitter) -->
-                <a href="https://twitter.com/KivyMD" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-blue transition-all">
+                <a href="https://twitter.com/KivyMD" target="_blank" rel="noopener noreferrer"
+                   class="highlight-card group block bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                   style="--card-accent: rgba(104, 151, 187, 0.65); --card-glow: rgba(104, 151, 187, 0.16);">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-blue border border-darcula-border">Updates</span>
-                        <span class="text-darcula-muted group-hover:text-darcula-blue transition-colors">↗</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-blue border border-darcula-border flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-darcula-blue transition-transform duration-300 group-hover:scale-150"></span>
+                            Updates
+                        </span>
+                        <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">X (Twitter)</h3>
+                    <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-300 group-hover:text-darcula-blue">X (Twitter)</h3>
                     <p class="text-sm text-darcula-muted leading-relaxed">Follow development previews, new widget announcements, and release highlights.</p>
                 </a>
 
                 <!-- Card: YouTube Channel -->
-                <a href="https://www.youtube.com/c/KivyMD" target="_blank" rel="noopener noreferrer" class="group bg-darcula-card rounded-xl p-6 border border-darcula-border hover:border-darcula-orange transition-all">
+                <a href="https://www.youtube.com/c/KivyMD" target="_blank" rel="noopener noreferrer"
+                   class="highlight-card group block bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                   style="--card-accent: rgba(204, 120, 50, 0.75); --card-glow: rgba(204, 120, 50, 0.18);">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-orange border border-darcula-border">Video</span>
-                        <span class="text-darcula-muted group-hover:text-darcula-orange transition-colors">↗</span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-orange border border-darcula-border flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-darcula-orange transition-transform duration-300 group-hover:scale-150"></span>
+                            Video
+                        </span>
+                        <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-orange group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">YouTube Channel</h3>
+                    <h3 class="text-lg font-bold text-white mb-2 transition-colors duration-300 group-hover:text-darcula-orange">YouTube Channel</h3>
                     <p class="text-sm text-darcula-muted leading-relaxed">Watch native demos of iOS Liquid Glass, 3D widgets, animations, and tutorials.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPONSORS & BACKERS ==================== -->
+    <section id="sponsors" class="bg-darcula-deep/40 border-t border-darcula-border py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div>
+                    <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-gold mb-2">Support KivyMD</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Sponsors &amp; Backers</h2>
+                    <p class="text-darcula-muted mt-2 text-base">Thank you to the companies and individuals who make KivyMD development possible. Every contribution matters — your financial support directly funds ongoing maintenance, bug fixes, shader R&amp;D, and new releases.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://opencollective.com/kivymd/contribute/gold-sponsor-16160" target="_blank" rel="noopener noreferrer"
+                       class="font-mono text-xs px-4 py-2 rounded-lg bg-darcula-card border border-darcula-gold/60 text-darcula-gold hover:bg-darcula-gold hover:text-darcula-deep transition-all">
+                        Become a Gold Sponsor ↗
+                    </a>
+                    <a href="https://opencollective.com/kivymd/contribute/backer-16159" target="_blank" rel="noopener noreferrer"
+                       class="font-mono text-xs px-4 py-2 rounded-lg bg-darcula-card border border-darcula-border text-white hover:border-darcula-blue hover:text-darcula-blue transition-all">
+                        Become a Backer ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gold Sponsors Grid (2 vertical cards) -->
+            <div class="mb-8">
+                <div class="font-mono text-xs uppercase tracking-wider text-darcula-muted mb-4">Gold Sponsors</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                    <!-- Gold Sponsor: Peter Šurda -->
+                    <a href="https://opencollective.com/peter-surda" target="_blank" rel="noopener noreferrer"
+                       class="highlight-card group flex flex-col bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                       style="--card-accent: rgba(204, 120, 50, 0.75); --card-glow: rgba(204, 120, 50, 0.18);">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-gold border border-darcula-border flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-darcula-gold transition-transform duration-300 group-hover:scale-150"></span>
+                                Gold Sponsor
+                            </span>
+                            <span class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                        </div>
+
+                        <div class="rounded-lg overflow-hidden bg-white border border-darcula-border mb-5 flex items-center justify-center">
+                            <img src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/gold-sponsor-1-1.png"
+                                 alt="Peter Šurda"
+                                 class="w-full h-auto object-contain" />
+                        </div>
+
+                        <h3 class="text-lg font-bold text-white mb-1 transition-colors duration-300 group-hover:text-darcula-gold">Peter Šurda</h3>
+                        <p class="text-sm text-darcula-muted leading-relaxed">Open Collective Gold Sponsor supporting ongoing KivyMD development.</p>
+                    </a>
+
+                    <!-- Gold Sponsor: Route4Me Route Planner -->
+                    <div class="highlight-card group flex flex-col bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg"
+                         style="--card-accent: rgba(204, 120, 50, 0.75); --card-glow: rgba(204, 120, 50, 0.18);">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-gold border border-darcula-border flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-darcula-gold transition-transform duration-300 group-hover:scale-150"></span>
+                                Gold Sponsor
+                            </span>
+                            <a href="https://opencollective.com/route4me" target="_blank" rel="noopener noreferrer"
+                               class="text-darcula-muted transition-all duration-300 group-hover:text-darcula-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</a>
+                        </div>
+
+                        <a href="https://opencollective.com/route4me" target="_blank" rel="noopener noreferrer"
+                           class="rounded-lg overflow-hidden bg-white border border-darcula-border mb-5 flex items-center justify-center">
+                            <img src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/gold-sponsor-1-2.png"
+                                 alt="Route4Me Route Planner"
+                                 class="w-full h-auto object-contain" />
+                        </a>
+
+                        <a href="https://route4me.com" target="_blank" rel="noopener noreferrer"
+                           class="mt-auto block bg-white/95 rounded-lg p-3 border border-darcula-border hover:border-darcula-gold transition-colors text-center">
+                            <img src="https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/route4me.png"
+                                 alt="Best Route Planner"
+                                 class="max-h-10 w-auto mx-auto object-contain mb-1.5" />
+                            <span class="text-xs font-medium text-neutral-800">Best Route Planner - Route Optimization Software</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backers Block -->
+            <div class="highlight-card bg-darcula-card rounded-xl p-6 border border-darcula-border shadow-lg mt-8"
+                 style="--card-accent: rgba(106, 135, 89, 0.75); --card-glow: rgba(106, 135, 89, 0.18);">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-darcula-deep text-darcula-green border border-darcula-border flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-darcula-green"></span>
+                                Backers
+                            </span>
+                        </div>
+                        <p class="text-sm text-darcula-muted">Community members supporting KivyMD on Open Collective.</p>
+                    </div>
+                    <a href="https://opencollective.com/kivymd/contribute/backer-16159" target="_blank" rel="noopener noreferrer"
+                       class="font-mono text-xs text-darcula-green hover:underline shrink-0">
+                        Support as a Backer ↗
+                    </a>
+                </div>
+                <a href="https://opencollective.com/kivymd#backers" target="_blank" rel="noopener noreferrer" class="block overflow-x-auto">
+                    <img src="https://opencollective.com/kivymd/backers.svg?width=890"
+                         alt="KivyMD Backers"
+                         class="max-w-full h-auto" />
                 </a>
             </div>
         </div>
@@ -708,6 +1168,41 @@
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
+
+// Tab switching for Declarative / Imperative example
+    const tabButtons = document.querySelectorAll('.tab-switch-btn');
+    const tabPanels = document.querySelectorAll('.tab-code-panel');
+
+    tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.dataset.tabTarget;
+
+            tabButtons.forEach((b) => {
+                b.classList.remove('text-white', 'bg-darcula-deep', 'border-darcula-border', 'border-b-darcula-purple');
+                b.classList.add('text-darcula-muted', 'bg-transparent', 'border-transparent');
+            });
+            btn.classList.remove('text-darcula-muted', 'bg-transparent', 'border-transparent');
+            btn.classList.add('text-white', 'bg-darcula-deep', 'border-darcula-border', 'border-b-darcula-purple');
+
+            tabPanels.forEach((panel) => {
+                panel.classList.toggle('hidden', panel.id !== targetId);
+            });
+        });
+    });
+
+    // Copy active tab code
+    const copyTabBarBtn = document.getElementById('copy-tabbar-py');
+    if (copyTabBarBtn) {
+        copyTabBarBtn.addEventListener('click', () => {
+            const activePanel = document.querySelector('.tab-code-panel:not(.hidden) code');
+            if (!activePanel) return;
+            navigator.clipboard.writeText(activePanel.textContent).then(() => {
+                const original = copyTabBarBtn.innerHTML;
+                copyTabBarBtn.textContent = 'Copied!';
+                setTimeout(() => { copyTabBarBtn.innerHTML = original; }, 1600);
+            });
+        });
+    }
     </script>
 </body>
 </html>
