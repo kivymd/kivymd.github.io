@@ -97,7 +97,6 @@
         .highlight-card:nth-child(5) { animation-delay: 0.41s; }
         .highlight-card:nth-child(6) { animation-delay: 0.50s; }
 
-        /* Верхний градиентный блик при наведении */
         .highlight-card::before {
             content: "";
             position: absolute;
@@ -124,7 +123,6 @@
             opacity: 1;
         }
 
-        /* Уважение системной настройки reduced motion */
         @media (prefers-reduced-motion: reduce) {
             .highlight-card {
                 animation: none;
@@ -132,6 +130,36 @@
             }
             .highlight-card:hover {
                 transform: none;
+            }
+        }
+
+        /* Scroll reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition:
+                opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.08s; }
+        .reveal-delay-2 { transition-delay: 0.16s; }
+        .reveal-delay-3 { transition-delay: 0.24s; }
+        .reveal-delay-4 { transition-delay: 0.32s; }
+        .reveal-delay-5 { transition-delay: 0.40s; }
+        .reveal-delay-6 { transition-delay: 0.48s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
             }
         }
     </style>
@@ -1192,7 +1220,7 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-// Tab switching for Declarative / Imperative example
+    // Tab switching for Declarative / Imperative example
     const tabButtons = document.querySelectorAll('.tab-switch-btn');
     const tabPanels = document.querySelectorAll('.tab-code-panel');
 
@@ -1226,6 +1254,80 @@
             });
         });
     }
+
+    // ==================== SCROLL REVEAL (ALL CONTENT) ====================
+    (function initScrollReveal() {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const animatedSections = [
+            '#ios-widgets',
+            '#videos',
+            '#quickstart',
+            '#declarative-example',
+            '#ecosystem',
+            '#sponsors',
+        ];
+
+        const elements = new Set();
+
+        animatedSections.forEach((sectionSel) => {
+            const section = document.querySelector(sectionSel);
+            if (!section) return;
+
+            section.querySelectorAll('.font-mono, h2, h3, h4, p').forEach((el) => {
+                // Не трогаем элементы внутри <pre>/<code> и iframe-контейнеров
+                if (el.closest('pre, code, iframe, .bg-darcula-deep.border-b')) return;
+                elements.add(el);
+            });
+
+            section.querySelectorAll(
+                '.highlight-card, article, .bg-darcula-card, .lg\\:col-span-5 > *, .lg\\:col-span-7 > div, .grid > a, .grid > div'
+            ).forEach((el) => elements.add(el));
+        });
+
+        if (prefersReduced) {
+            elements.forEach((el) => el.classList.add('reveal', 'is-visible'));
+            return;
+        }
+
+        elements.forEach((el) => el.classList.add('reveal'));
+
+        animatedSections.forEach((sectionSel) => {
+            const section = document.querySelector(sectionSel);
+            if (!section) return;
+
+            section.querySelectorAll('.font-mono').forEach((el) => {
+                if (el.closest('pre, code')) return;
+                el.classList.add('reveal-delay-1');
+            });
+            section.querySelectorAll('h2').forEach((el) => el.classList.add('reveal-delay-2'));
+            section.querySelectorAll('h3, h4').forEach((el) => el.classList.add('reveal-delay-2'));
+            section.querySelectorAll('p').forEach((el) => {
+                if (el.closest('pre, code')) return;
+                el.classList.add('reveal-delay-3');
+            });
+        });
+
+        document.querySelectorAll(
+            '.highlight-card, #ecosystem .grid > a, #sponsors .grid > a, #sponsors .grid > div'
+        ).forEach((el, index) => {
+            el.classList.add(`reveal-delay-${(index % 6) + 1}`);
+        });
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+    })();
     </script>
 </body>
 </html>
