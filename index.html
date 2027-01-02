@@ -195,6 +195,7 @@
                 <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-darcula-muted">
                     <a href="#overview" class="hover:text-white transition-colors">Overview</a>
                     <a href="#ios-widgets" class="hover:text-white transition-colors">iOS Widgets</a>
+                    <a href="#news" class="hover:text-white transition-colors">News</a>
                     <a href="#videos" class="hover:text-white transition-colors">Example Videos</a>
                     <a href="#ecosystem" class="hover:text-white transition-colors">Ecosystem</a>
                     <a href="#quickstart" class="hover:text-white transition-colors">Quick Start</a>
@@ -231,6 +232,7 @@
             <div class="px-4 py-4 space-y-2">
                 <a href="#overview" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Overview</a>
                 <a href="#ios-widgets" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">iOS Widgets</a>
+                <a href="#news" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">News</a>
                 <a href="#videos" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Example Videos</a>
                 <a href="#ecosystem" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Ecosystem</a>
                 <a href="#quickstart" class="block px-3 py-2 rounded-lg text-sm font-medium text-darcula-text hover:bg-darcula-card hover:text-white">Quick Start</a>
@@ -398,6 +400,73 @@
                 <div class="text-white font-semibold text-base mb-1 transition-colors duration-300 group-hover:text-darcula-gold">MIT Licensed</div>
                 <p class="text-xs text-darcula-muted leading-relaxed">Active community, transparent roadmap, and free for commercial apps.</p>
             </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEWS BLOCK (COLLAPSIBLE) ==================== -->
+    <section id="news" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-darcula-border">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-darcula-gold mb-2">Latest Updates</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">News &amp; Announcements</h2>
+                <p class="text-darcula-muted mt-2 text-base">Fresh from the KivyMD development front — tooling, scripts, and videos.</p>
+            </div>
+        </div>
+
+        <!-- Collapsible News Accordion -->
+        <div class="space-y-4">
+            <!-- News Item 1 (expanded by default) -->
+            <details open class="group bg-darcula-card rounded-xl border border-darcula-border shadow-lg overflow-hidden transition-colors hover:border-darcula-gold/50">
+                <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="shrink-0 w-2 h-2 rounded-full bg-darcula-gold"></span>
+                        <span class="font-semibold text-white text-base sm:text-lg truncate">Script creates an iOS project with kivyforge</span>
+                        <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-darcula-deep text-darcula-gold border border-darcula-border">New</span>
+                    </div>
+                    <svg class="w-5 h-5 text-darcula-muted transition-transform duration-300 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </summary>
+                <div class="px-6 pb-6 pt-2 border-t border-darcula-border/60">
+                    <div class="prose prose-invert max-w-none text-darcula-text text-sm leading-relaxed space-y-3">
+                        <p>
+                            This utility prepares a project directory for building a KivyMD application on
+                            iOS using <code class="font-mono text-darcula-blue">kivyforge</code>. It checks the macOS toolchain, installs <code class="font-mono text-darcula-blue">kivyforge</code> if
+                            it is missing, builds <code class="font-mono text-darcula-blue">materialyoucolor</code> iOS wheels when needed, resolves
+                            KivyMD from PyPI or a GitHub branch, generates <code class="font-mono text-darcula-blue">pyproject.toml</code> and a minimal
+                            <code class="font-mono text-darcula-blue">src/main.py</code>, locks and builds the iOS project, and opens it in Xcode.
+                        </p>
+                        <!-- Video embed for the news item -->
+                        <div class="mt-4 rounded-xl overflow-hidden border border-darcula-border bg-darcula-deep">
+                            <div class="aspect-video w-full">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/LjNl_qxWU4A" title="Script creates an iOS project with kivyforge" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                            </div>
+                            <div class="px-4 py-3 flex items-center justify-between gap-3 border-t border-darcula-border">
+                                <span class="font-mono text-xs text-darcula-muted">Watch: Script creates an iOS project with kivyforge</span>
+                                <a href="https://www.youtube.com/watch?v=LjNl_qxWU4A" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-darcula-blue bg-darcula-card hover:bg-darcula-hover border border-darcula-border transition-colors">
+                                    Open on YouTube ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Placeholder for future news items -->
+            <details class="group bg-darcula-card rounded-xl border border-darcula-border shadow-lg overflow-hidden transition-colors hover:border-darcula-blue/50">
+                <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="shrink-0 w-2 h-2 rounded-full bg-darcula-blue"></span>
+                        <span class="font-semibold text-white text-base sm:text-lg truncate">More news coming soon…</span>
+                    </div>
+                    <svg class="w-5 h-5 text-darcula-muted transition-transform duration-300 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </summary>
+                <div class="px-6 pb-6 pt-2 border-t border-darcula-border/60">
+                    <p class="text-sm text-darcula-muted">Stay tuned — new announcements, feature previews, and tutorials will be added here.</p>
+                </div>
+            </details>
         </div>
     </section>
 
@@ -1164,6 +1233,7 @@
                 <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-darcula-muted">
                     <a href="#overview" class="hover:text-white transition-colors">Overview</a>
                     <a href="#ios-widgets" class="hover:text-white transition-colors">iOS Widgets</a>
+                    <a href="#news" class="hover:text-white transition-colors">News</a>
                     <a href="#videos" class="hover:text-white transition-colors">Videos</a>
                     <a href="https://github.com/kivymd/KivyMD" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
                     <a href="https://kivymd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Docs</a>
@@ -1268,6 +1338,7 @@
 
         const animatedSections = [
             '#ios-widgets',
+            '#news',
             '#videos',
             '#quickstart',
             '#declarative-example',
